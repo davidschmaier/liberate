@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Liberate keeps you on the task you set. Join the beta: Chrome on a Mac, with the AI model on your laptop.">
+<title>Liberate</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABQElEQVR42mOQj3FiQMICQNwAxOeB+D+V8Xmo2QLIdiJbngDE72lgMTp+D7ULxQEJdLAYHSfAHCBAJ59jCwkBBmi8/B8g3MBAowRHdMJkIFVTcm/N/xX7t/4/fOnM/1+/foExiA0SA8mRah7RDghrKfh//9ljuKW4MEgNSC1VHdCzeh5Bi9ExSA9VHIDL8ot3boCDHYRBbHIdwUAo2NEN3XbywH+rgkgMtSAxkBy6ekLRgdcB6HFeOL2doI9AatDTBFkOAKVodJ8Tm7DQQwJf7sDpAFDcIhuCHuwgPiiOQRibHLJekFkkOwA5n4MSGboFbz68g8uD2OiOQE6YILNIdgA+H2DLGegpHj0Eh54DBjwKBjwRDng2HPCCaFAUxQNeGQ2K6nhQNEho3SQb8EbpgDfLB7xjMuBds0HROR2w7jkAIdCCcZtOqxQAAAAASUVORK5CYII=">
+<style>
+  :root {
+    --bg: #faf8f4;
+    --card: #ffffff;
+    --text: #1d1d1f;
+    --muted: #5f5f64;
+    --line: rgba(29, 29, 31, .14);
+    --btn: #1f7a4d;
+    --btn-text: #ffffff;
+    --btn-hover: #19663f;
+    --accent: #1f7a4d;
+    --focus: #2fa36b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151514;
+      --card: #1f1f1d;
+      --text: #f2f0ec;
+      --muted: #b4b2ad;
+      --line: rgba(242, 240, 236, .16);
+      --btn: #2fa36b;
+      --btn-text: #0b1a12;
+      --btn-hover: #3bb47a;
+      --accent: #5cc690;
+      --focus: #5cc690;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 24px 16px 40px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .brand img { width: 36px; height: 36px; border-radius: 8px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 28px 0 12px; letter-spacing: -.01em; }
+  h2 { font-size: 23px; line-height: 1.25; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px; margin-top: 24px; }
+  .tag { font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 52px; padding: 12px 16px; margin: 6px 0 16px;
+    border-radius: 12px; border: 0;
+    background: var(--btn); color: var(--btn-text);
+    font: inherit; font-weight: 650; text-align: center; text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--btn-hover); }
+  .btn.second { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  a { color: var(--accent); }
+  .small { font-size: 15px; }
+  .small ul { margin: 6px 0 14px; padding-left: 20px; }
+  .addr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 15px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .addr .email { font-weight: 600; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+  .copy {
+    font: inherit; font-size: 14px; font-weight: 600;
+    min-height: 40px; padding: 6px 14px;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: transparent; color: var(--text); cursor: pointer;
+  }
+  .copied { font-size: 14px; color: var(--accent); font-weight: 600; min-width: 1px; }
+  footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  footer p { margin: 0 0 6px; }
+  footer a { color: inherit; overflow-wrap: anywhere; }
+  @media (min-width: 720px) {
+    .wrap { padding-top: 56px; }
+    h1 { font-size: 38px; }
+    .btn { width: auto; display: inline-flex; padding: 12px 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand"><img src="data:image/png;base64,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" alt="" width="36" height="36">Liberate</div>
+
+  <main>
+    <h1>Liberate keeps you on the task you set.</h1>
+    <p>You type what you are working on and for how long. While the session runs, Liberate checks each page you open against that task. It lets through the pages that fit and covers the ones that do not.</p>
+    <p class="muted">Today it is a working prototype in Chrome, with the AI model running on my own Mac.</p>
+
+    <section class="card" id="beta" aria-labelledby="beta-title">
+      <h2 id="beta-title">Join the beta</h2>
+      <p class="tag">Chrome on a Mac. The AI model runs on your laptop.</p>
+      <p>I am building the beta now. It is not ready to hand out yet. Email me and I will send it to you when it is ready to install. You can sign up from your phone and install it later on your Mac.</p>
+
+      <a class="btn" href="mailto:dschmaier@mba2027.hbs.edu?subject=Liberate%20beta&amp;body=Hi%20David%2C%0D%0A%0D%0AI%20would%20like%20to%20join%20the%20Liberate%20beta.%0D%0A%0D%0AIs%20your%20Mac%20an%20Apple-chip%20Mac%2C%20M1%20or%20newer%3F%0D%0A%0D%0A%0D%0ADo%20you%20use%20Chrome%20most%20days%3F%0D%0A%0D%0A">Email me to join the beta</a>
+
+
+      <div class="small">
+        <p>The email asks two things:</p>
+        <ul>
+          <li>Is your Mac an Apple-chip Mac, M1 or newer?</li>
+          <li>Do you use Chrome most days?</li>
+        </ul>
+      </div>
+
+      <div class="addr">
+        <span>Or write to</span>
+        <span class="email">dschmaier@mba2027.hbs.edu</span>
+        <button type="button" class="copy" data-copy="dschmaier@mba2027.hbs.edu" hidden>Copy address</button>
+        <span class="copied" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>David Schmaier</p>
+    <p><a href="mailto:dschmaier@mba2027.hbs.edu">dschmaier@mba2027.hbs.edu</a></p>
+    <p>This page uses no cookies and no trackers.</p>
+  </footer>
+
+</div>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('button[data-copy]');
+    function fallbackCopy(text) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      return ok;
+    }
+    function show(button, message) {
+      var note = button.parentNode.querySelector('.copied');
+      if (!note) return;
+      note.textContent = message;
+      clearTimeout(button._timer);
+      button._timer = setTimeout(function () { note.textContent = ''; }, 3000);
+    }
+    Array.prototype.forEach.call(buttons, function (button) {
+      button.hidden = false;
+      button.addEventListener('click', function () {
+        var text = button.getAttribute('data-copy');
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            show(button, 'Copied');
+          }, function () {
+            show(button, fallbackCopy(text) ? 'Copied' : 'Press and hold the address to copy it');
+          });
+        } else {
+          show(button, fallbackCopy(text) ? 'Copied' : 'Press and hold the address to copy it');
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
