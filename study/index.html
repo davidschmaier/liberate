@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Liberate Test: one-hour study</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABQElEQVR42mOQj3FiQMICQNwAxOeB+D+V8Xmo2QLIdiJbngDE72lgMTp+D7ULxQEJdLAYHSfAHCBAJ59jCwkBBmi8/B8g3MBAowRHdMJkIFVTcm/N/xX7t/4/fOnM/1+/foExiA0SA8mRah7RDghrKfh//9ljuKW4MEgNSC1VHdCzeh5Bi9ExSA9VHIDL8ot3boCDHYRBbHIdwUAo2NEN3XbywH+rgkgMtSAxkBy6ekLRgdcB6HFeOL2doI9AatDTBFkOAKVodJ8Tm7DQQwJf7sDpAFDcIhuCHuwgPiiOQRibHLJekFkkOwA5n4MSGboFbz68g8uD2OiOQE6YILNIdgA+H2DLGegpHj0Eh54DBjwKBjwRDng2HPCCaFAUxQNeGQ2K6nhQNEho3SQb8EbpgDfLB7xjMuBds0HROR2w7jkAIdCCcZtOqxQAAAAASUVORK5CYII=">
+<style>
+  :root {
+    --bg: #faf8f4;
+    --card: #ffffff;
+    --text: #1d1d1f;
+    --muted: #5f5f64;
+    --line: rgba(29, 29, 31, .14);
+    --btn: #1f7a4d;
+    --btn-text: #ffffff;
+    --btn-hover: #19663f;
+    --accent: #1f7a4d;
+    --focus: #2fa36b;
+    --code-bg: #f1eee8;
+    --warn: #b3261e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151514;
+      --card: #1f1f1d;
+      --text: #f2f0ec;
+      --muted: #b4b2ad;
+      --line: rgba(242, 240, 236, .16);
+      --btn: #2fa36b;
+      --btn-text: #0b1a12;
+      --btn-hover: #3bb47a;
+      --accent: #5cc690;
+      --focus: #5cc690;
+      --code-bg: #2a2a27;
+      --warn: #f08a80;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 40px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .brand img { width: 36px; height: 36px; border-radius: 8px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 28px 0 12px; letter-spacing: -.01em; }
+  h2 { font-size: 23px; line-height: 1.25; margin: 0 0 10px; }
+  h3 { font-size: 18px; line-height: 1.3; margin: 20px 0 6px; }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 6px 0 14px; padding-left: 22px; }
+  li { margin: 0 0 6px; }
+  .muted { color: var(--muted); }
+  .mins { font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px; margin-top: 24px; }
+  .way-out { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; margin: 14px 0 0; }
+  .label { font-weight: 600; }
+  kbd, .ui {
+    font: inherit; font-weight: 600;
+    background: var(--code-bg); border-radius: 6px; padding: 1px 6px;
+    overflow-wrap: anywhere;
+  }
+  .btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 52px; padding: 12px 16px; margin: 6px 0 16px;
+    border-radius: 12px; border: 0;
+    background: var(--btn); color: var(--btn-text);
+    font: inherit; font-weight: 650; text-align: center; text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--btn-hover); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  a { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 6px 0 4px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th:last-child, td:last-child { text-align: right; white-space: nowrap; }
+  tfoot td { font-weight: 700; border-bottom: 0; }
+  .codebox { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px; border-radius: 12px; background: var(--code-bg); margin: 8px 0 12px; }
+  .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 18px; font-weight: 700; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+  .copy {
+    font: inherit; font-size: 14px; font-weight: 600;
+    min-height: 40px; padding: 6px 14px;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); color: var(--text); cursor: pointer;
+  }
+  .copied { font-size: 14px; color: var(--accent); font-weight: 600; min-width: 1px; }
+  .note { font-size: 15px; }
+  .note.warn { color: var(--warn); font-weight: 600; }
+  .small { font-size: 15px; }
+  footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  footer p { margin: 0 0 6px; }
+  footer a { color: inherit; overflow-wrap: anywhere; }
+  @media (min-width: 720px) {
+    .wrap { padding-top: 48px; }
+    h1 { font-size: 36px; }
+    .card { padding: 26px 28px; }
+    .btn { width: auto; display: inline-flex; padding: 12px 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand"><img src="data:image/png;base64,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" alt="" width="36" height="36">Liberate Test</div>
+
+  <main>
+    <h1>Try Liberate Test on your own work for one hour</h1>
+    <p>I am David Schmaier, a student building Liberate, a focus tool for Chrome. You start a focus session: you type what you are working on and for how many minutes. While the session runs, Liberate Test checks each web page you open against that task. It lets through the pages that fit and covers the ones that do not. In this study you run two short focus sessions on a real task of your own, then tell me what it was like.</p>
+    <p>To reach me, send me a message on Prolific.</p>
+
+    <section class="card" aria-labelledby="time-title">
+      <h2 id="time-title">The hour at a glance</h2>
+      <p class="small muted">Do it in one sitting. Keep this page and the Prolific tab open.</p>
+      <table>
+        <thead><tr><th>Step</th><th>Minutes</th></tr></thead>
+        <tbody>
+          <tr><td>Read this page, the checks and what is sent</td><td>4</td></tr>
+          <tr><td>Step 1. Download, unzip and move the folder</td><td>4</td></tr>
+          <tr><td>Step 2. Load it into Chrome and pin it</td><td>5</td></tr>
+          <tr><td>Step 3. Read the consent screen and enter your invite code</td><td>4</td></tr>
+          <tr><td>Start session 1</td><td>1</td></tr>
+          <tr><td>Session 1, lock off</td><td>15</td></tr>
+          <tr><td>Review of session 1</td><td>2</td></tr>
+          <tr><td>Start session 2</td><td>1</td></tr>
+          <tr><td>Session 2, lock on</td><td>10</td></tr>
+          <tr><td>Review of session 2</td><td>2</td></tr>
+          <tr><td>Step 5. Feedback form</td><td>8</td></tr>
+          <tr><td>Remove Liberate Test</td><td>2</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td>58</td></tr></tfoot>
+      </table>
+    </section>
+
+    <section class="card" aria-labelledby="check-title">
+      <h2 id="check-title">Before you start <span class="mins">(4 minutes, with the next section)</span></h2>
+      <p>You can do this study only if all of these are true:</p>
+      <ul>
+        <li>You are on a Windows or Mac desktop or laptop. Phones and tablets cannot run it.</li>
+        <li>You have Google Chrome on it.</li>
+        <li>That Chrome is not managed by an employer or school. To check: click Chrome's address bar (the bar at the top where web addresses go), type <kbd>chrome://extensions</kbd> and press Return (Enter on Windows). If there is no <span class="ui">Developer mode</span> switch at the top right of that page, or it is grayed out, Chrome is managed and cannot load Liberate Test.</li>
+        <li>You are allowed to install an extension on this computer.</li>
+        <li>You have about 60 minutes now, in one sitting.</li>
+        <li>You have a real task you can work on in Chrome for 25 minutes, such as work, study, writing or planning.</li>
+        <li>You are fine with what Liberate Test sends, listed below.</li>
+      </ul>
+      <p class="way-out"><span class="label">If you cannot do all of these, return the study on Prolific now.</span> There is no penalty for returning a study.</p>
+    </section>
+
+    <section class="card" aria-labelledby="data-title">
+      <h2 id="data-title">What Liberate Test sends and stores</h2>
+      <ol>
+        <li><span class="label">When.</span> Page details are sent only while a focus session you started is running: when you open or switch to a page, when a page's title changes, and, as a session starts, for the page in front in each open Chrome window.</li>
+        <li><span class="label">What.</span> Your task, each page's address (cut before any "?" or "#", with long ID codes replaced by ":id") and the page's tab title go to a small server I run on Cloudflare, which asks Claude, an AI model made by Anthropic, whether the page fits your task. Tab titles can include search terms, video names and document names, so anything you search for on Google or YouTube reaches Claude, including health or personal searches. If you type a line to explain a page, that line is sent too, with any email address in it replaced by ":email". A line Liberate accepts is sent again with later checks in that session (your last 3 at most), with whether the session is locked.</li>
+        <li><span class="label">Also sent, with no page details.</span> Opening the Liberate Test menu checks your invite code with my server. Your answer to "Was this session useful?" and how many of each answer you give in the session review are counted. Every request carries your invite code, a random ID made on your computer, the date and the version number of Liberate Test. Under its standard commercial terms, Anthropic does not train on what it receives and deletes it within 30 days, unless it must keep it longer for the law or its usage policy (up to 2 years for content its safety systems flag). Cloudflare sees your IP address and may keep records of requests under its own privacy policy.</li>
+        <li><span class="label">Never sent.</span> The text or images on a page, what you type into websites, your cookies or history, and anything from Incognito windows. Private sites are never sent either: email, sign-in and checkout pages, password managers, banks and payments, government and tax sites, health sites on Liberate's list, addresses on your own computer or home network, pages with a password box, and any site you add under "Private sites" in the Liberate Test menu. Company sites on ordinary web addresses are checked unless you add them. Adult and gambling sites are blocked on your computer without being sent.</li>
+        <li><span class="label">Stored.</span> My server stores no addresses, titles, tasks or typed lines. It keeps only daily counts (sessions, pages checked and how each was ruled, button presses, how many of each review answer) tied to your invite code and the random ID. I can match your invite code to your Prolific ID. A record of your last session, with full addresses, titles and the lines you typed, stays on your computer for the review. It is never sent. It is deleted when you start your next session, after the test ends on December 24, or when you remove Liberate Test.</li>
+      </ol>
+      <p>The full list, with the date the test ends and the date I delete the counts, appears on a screen inside the extension before anything is turned on. You can stop there.</p>
+    </section>
+
+    <section class="card" aria-labelledby="s1-title">
+      <h2 id="s1-title">Step 1. Download, unzip and move the folder <span class="mins">(4 minutes)</span></h2>
+      <a class="btn" id="zip-link" href="https://davidschmaier.github.io/liberate/study/liberate-test.zip">Download liberate-test.zip</a>
+      <p class="note warn" id="zip-missing" hidden>The download link is not ready. Send me a message on Prolific and return the study.</p>
+      <ul>
+        <li><span class="label">Mac:</span> open your Downloads folder in Finder and double-click liberate-test.zip.</li>
+        <li><span class="label">Windows:</span> open your Downloads folder in File Explorer, right-click liberate-test.zip, choose "Extract All", then "Extract".</li>
+      </ul>
+      <p>A folder named liberate-test appears. Open it. If you see a file named manifest.json directly inside (it may show as just "manifest"), that is the folder you need. On Windows it may hold a second liberate-test folder: then that inner folder is the one you need.</p>
+      <p>Move the folder you need into your home folder and leave it there until you remove Liberate Test. Not Documents or Desktop: iCloud or OneDrive can move files out of those, and the extension then stops loading.</p>
+      <ul>
+        <li><span class="label">Mac:</span> in Finder, open the Go menu at the top of the screen and choose Home. Drag the folder into that window.</li>
+        <li><span class="label">Windows:</span> in File Explorer, click the address bar, type <kbd>%USERPROFILE%</kbd> and press Enter. Drag the folder into that window.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="s2-title">
+      <h2 id="s2-title">Step 2. Load it into Chrome and pin it <span class="mins">(5 minutes)</span></h2>
+      <ol>
+        <li>Click Chrome's address bar, type <kbd>chrome://extensions</kbd> and press Return (Enter on Windows).</li>
+        <li>Turn on the <span class="ui">Developer mode</span> switch at the top right of that page, and leave it on. If you turn it off, Chrome turns Liberate Test off.</li>
+        <li>Buttons appear at the top left. Click <span class="ui">Load unpacked</span>. In the window that opens, go to your home folder, click the liberate-test folder once (the one with manifest.json directly inside) and click <span class="ui">Select</span> on a Mac or <span class="ui">Select Folder</span> on Windows.</li>
+        <li>A card named <span class="ui">Liberate Test (cloud)</span> appears on the page, and a new tab opens by itself. Leave that tab for Step 3. Liberate Test has access to every site so that it can cover a page that does not fit your task. It does not send the text or images on pages.</li>
+        <li>Chrome may show a note offering to turn off developer-mode extensions. Close it without clicking <span class="ui">Disable</span>.</li>
+        <li>Pin it to the toolbar: at the top right of Chrome, to the right of the address bar, click the puzzle-piece icon (Extensions). A list opens. Click the pin next to <span class="ui">Liberate Test (cloud)</span>. Its icon, a green square with a white ring, now stays in the toolbar. Clicking that icon opens a small panel. This page calls it the Liberate Test menu.</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="s3-title">
+      <h2 id="s3-title">Step 3. Read the consent screen and enter your invite code <span class="mins">(4 minutes)</span></h2>
+      <p>Go to the tab titled <span class="ui">Before you start: what Liberate Test sends</span>. If there is no such tab, click the Liberate Test icon: the menu shows the same text. Read it. It is the full list of what is sent and kept.</p>
+      <p>Your invite code:</p>
+      <div class="codebox">
+        <span class="code" id="invite-code">Loading</span>
+        <button type="button" class="copy" id="copy-code" hidden>Copy</button>
+        <span class="copied" id="copied" role="status" aria-live="polite"></span>
+      </div>
+      <p class="note warn" id="pid-missing" hidden>I could not read your Prolific ID from this page's address. Use this code, keep the Prolific tab open, and type your Prolific ID into the feedback form at the end.</p>
+      <p class="note warn" id="codes-missing" hidden>The invite code did not load. Send me a message on Prolific, then go on to the feedback form in Step 5 and say what happened.</p>
+      <p>Click <span class="ui">Copy</span>. At the bottom of the consent screen, click in the <span class="ui">Invite code</span> box and paste (Cmd+V on a Mac, Ctrl+V on Windows). Then click <span class="ui">I agree, turn on Liberate Test</span>.</p>
+      <p>In the tab, you then see "All set. Click the puzzle-piece icon, pin Liberate Test, and start a session from there." You pinned it in Step 2, so go on to Step 4. If you agreed in the menu instead, the menu goes straight to <span class="ui">What are you working on?</span></p>
+      <p class="way-out">If you do not agree, remove Liberate Test (steps below) and return the study on Prolific. There is no penalty.</p>
+    </section>
+
+    <section class="card" aria-labelledby="s4-title">
+      <h2 id="s4-title">Step 4. Two focus sessions on a task of your own <span class="mins">(31 minutes)</span></h2>
+      <p>Pick a real task you can do in Chrome. Keep the same task for both sessions if you can. Liberate Test checks pages only while a session runs.</p>
+
+      <h3>Session 1: lock off <span class="mins">(1 minute to start, then 15 minutes)</span></h3>
+      <ol>
+        <li>Click the Liberate Test icon. In the box under <span class="ui">What are you working on?</span> type your task in a few words.</li>
+        <li>In the box under <span class="ui">For how many minutes?</span> type <kbd>15</kbd>.</li>
+        <li>Leave <span class="ui">Lock this session</span> unticked.</li>
+        <li>Click <span class="ui">Start focus session</span>. The menu closes and the session starts.</li>
+      </ol>
+      <p>Then:</p>
+      <ul>
+        <li>Work in Chrome as you normally would.</li>
+        <li>If you would normally take a break to look at something else, do it, and see what Liberate Test does.</li>
+        <li>When a page you need is covered by an <span class="ui">Off task</span> card, click <span class="ui">This is part of my task</span>, type one line saying why, and click <span class="ui">Submit</span>.</li>
+        <li>When a block is wrong, click <span class="ui">Wrong block</span>. The page is then allowed for the rest of the session.</li>
+        <li>When a distracting page was let through, click the Liberate Test icon, then <span class="ui">I got distracted. Block this page.</span></li>
+        <li>Let the session run to the end. Do not click <span class="ui">End session</span>.</li>
+      </ul>
+
+      <h3>Review of session 1 <span class="mins">(2 minutes)</span></h3>
+      <ol>
+        <li>When time is up, a <span class="ui">Session complete</span> card appears at the top of the web page in front. If you do not see it, click a tab with an ordinary website.</li>
+        <li>On the card, answer <span class="ui">Was this session useful?</span> with <span class="ui">Yes</span> or <span class="ui">No</span>. Do this before you open the Liberate Test menu: opening the menu takes the card down.</li>
+        <li>If the card has a button such as <span class="ui">Review (3)</span>, with your own number, click it. A <span class="ui">Session review</span> page opens. For each page it asks <span class="ui">Was this part of your task?</span>: click <span class="ui">Part of my task</span>, <span class="ui">A distraction</span> or <span class="ui">Not sure</span>. If the card has no review button, click <span class="ui">OK</span>.</li>
+        <li>If the card went away before you finished, the Liberate Test menu offers the same review as <span class="ui">Review session (3 questions)</span>, with your own number.</li>
+      </ol>
+
+      <h3>Session 2: lock on <span class="mins">(1 minute to start, then 10 minutes)</span></h3>
+      <ol>
+        <li>Click the Liberate Test icon. Type your task again.</li>
+        <li>In the box under <span class="ui">For how many minutes?</span> type <kbd>10</kbd>.</li>
+        <li>Tick <span class="ui">Lock this session</span>.</li>
+        <li>Click <span class="ui">Start focus session</span>.</li>
+      </ol>
+      <p>With the lock on, an <span class="ui">Off task</span> card cannot be explained away. It shows <span class="ui">Back to work</span> and <span class="ui">This block is wrong</span>.</p>
+      <ul>
+        <li>Work in Chrome as you normally would. If you would normally take a break to look at something else, do it, and see what Liberate Test does.</li>
+        <li>When a block is wrong, click <span class="ui">This block is wrong</span>. It is counted, and the page stays blocked.</li>
+        <li>When a distracting page was let through, click the Liberate Test icon, then <span class="ui">I got distracted. Block this page.</span></li>
+        <li><span class="label">About 5 minutes in,</span> click the Liberate Test icon. At the bottom of the menu is a line like "Cloud test. 37 of 400 checks used today.", with your own numbers. Write down the two numbers, or select the line, copy it (Cmd+C on a Mac, Ctrl+C on Windows) and paste it into a note. The form asks for it.</li>
+        <li>Let the session run to the end. Do not click <span class="ui">End session</span>.</li>
+      </ul>
+
+      <h3>Review of session 2 <span class="mins">(2 minutes)</span></h3>
+      <p>The same as after session 1: answer <span class="ui">Was this session useful?</span> on the card, then click the review button if it shows.</p>
+
+      <h3>What you may see in either session</h3>
+      <ul class="small">
+        <li><span class="ui">Checking with Liberate…</span> A new page can be blurred for a few seconds while it is checked.</li>
+        <li><span class="ui">On task</span> A small label at the bottom right: the page fits your task.</li>
+        <li><span class="ui">Off task</span> A card covers the page, with <span class="ui">Back to work</span>.</li>
+        <li><span class="ui">Is this part of your task?</span> Type a line and click <span class="ui">Submit</span>. With the lock off you can also click <span class="ui">Shouldn't ask</span> if the question was pointless.</li>
+        <li><span class="ui">Private site: not checked</span> The page is on the private list and nothing was sent.</li>
+        <li><span class="ui">Liberate couldn't check this page</span> My server did not answer. Type a line and click <span class="ui">Submit</span> to go on. That line stays on your computer.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="s5-title">
+      <h2 id="s5-title">Step 5. Feedback form <span class="mins">(8 minutes)</span></h2>
+      <p>Your Prolific ID is filled in for you. Have the "Cloud test." line, or its two numbers, from session 2 ready.</p>
+      <a class="btn" id="form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSek92wyZFoJMgqUTveO6DKxgxic62QfySD4Qck994bODa-AHQ/viewform?usp=pp_url&amp;entry.999168906=XXPIDXX" target="_blank" rel="noopener noreferrer">Open the feedback form</a>
+      <p class="note warn" id="form-missing" hidden>The form link is not ready. Send me a message on Prolific.</p>
+      <p>Your completion code appears after you submit the form, with a link back to Prolific.</p>
+    </section>
+
+    <section class="card" aria-labelledby="rm-title">
+      <h2 id="rm-title">Remove Liberate Test <span class="mins">(2 minutes)</span></h2>
+      <p>Please remove it when you finish.</p>
+      <ol>
+        <li>Click Chrome's address bar, type <kbd>chrome://extensions</kbd> and press Return (Enter on Windows).</li>
+        <li>On the <span class="ui">Liberate Test (cloud)</span> card, click <span class="ui">Remove</span>, then <span class="ui">Remove</span> again to confirm.</li>
+        <li>Delete the liberate-test folder from your home folder.</li>
+        <li>You can turn <span class="ui">Developer mode</span> off again.</li>
+      </ol>
+      <p>Removing it deletes its settings, the record of your last session and the random ID from your computer.</p>
+    </section>
+
+    <section class="card" aria-labelledby="help-title">
+      <h2 id="help-title">If something breaks</h2>
+      <ul>
+        <li>There is no <span class="ui">Load unpacked</span> button: turn on <span class="ui">Developer mode</span> at the top right of <kbd>chrome://extensions</kbd>.</li>
+        <li>Chrome says the manifest file is missing or unreadable: you chose the outer folder. Open the liberate-test folder you chose. If it holds another liberate-test folder, choose that inner one with <span class="ui">Load unpacked</span>.</li>
+        <li>The consent tab did not open: click the Liberate Test icon. If the icon is not in the toolbar, pin it (Step 2, item 6).</li>
+        <li>Liberate Test disappears or shows as turned off at <kbd>chrome://extensions</kbd>: check that <span class="ui">Developer mode</span> is still on, then turn Liberate Test back on with the switch on its card.</li>
+        <li>"That invite code isn't valid.": click <span class="ui">Copy</span> on this page again and paste the whole code, starting with lib-, with nothing before or after it.</li>
+        <li>"Can't reach the Liberate test server", a message that the test is paused, or a message that a limit is reached: wait a minute and try once more.</li>
+      </ul>
+      <p>If it still does not work, stop there, go on to the feedback form in Step 5 and say at which step it stopped. You are still paid for your time.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>David Schmaier. Questions: send me a message on Prolific.</p>
+    <p>This page uses no cookies or trackers and loads nothing from other sites.</p>
+  </footer>
+
+</div>
+<script type="application/json" id="invite-codes">["lib-rbwnfgs2b55wea7v","lib-vpjnns7rwpqz6k64","lib-3zip5evatnjx7qrs","lib-6clflnj4zl6s4cb7","lib-d2a6kdyrnn7glr3l","lib-vz6qvmz3uj5uzy7o","lib-gtsb2vc2mxtmm72k","lib-ikykk2jv554wujqj","lib-zmrhlzew52qcgebh","lib-3t4lfzsrn74g7l67","lib-rumgpjtlf4oa2crr","lib-n4675lc62mpwwnwe","lib-ocfevlu7zqv6ovvl","lib-hgqzblre6ek746jb","lib-yrc6bpcayqrauerg","lib-sopgppwrrivivvyn","lib-ar2pindjm53frbgr","lib-qpn42szkjhlc5qt3","lib-5eozmshpy444hnog","lib-lntplip5sifqbale","lib-wjeg6nrt6hpecen7","lib-nphpchzvpdfnej77","lib-3y7rjoigih653lwy","lib-zqyeqyspevjba3d7","lib-plixnzm7kwq3pfyo","lib-aayn3gj3y5h5sqwb","lib-gprs3qaifjs4tpms","lib-unsluneg5oldkrpx","lib-m5yteednpegoo7gt","lib-hndko46m2k2fl3jw","lib-kqqozz7pxqkidh5n","lib-qadlnjdbqtsay3ik","lib-lfiqjel2dvc4m7it","lib-sxmnjfelqlfjfv5m","lib-upqpqkqv4t7gbeyl","lib-mafv6l3ssq4zctmf","lib-emkuhnhmpwjnbbtx","lib-5p63xug2tfjkeeil","lib-feb67zwnj7etnznf","lib-q2pe6mk2swhijfv4","lib-fcgjhlhuhgoujrni","lib-ia5oqua6f3eankiq","lib-d7rxabazpivfhc4l","lib-w4l6v56jwd42h43m","lib-dzatmimnow34dryi","lib-uv3vlhfpprhxevxe","lib-rqg4owal52bvordo","lib-frg32uokn3xqf7dp","lib-u7xxrwvc3ftr7zzt","lib-ivqlpxqcwglqnwiy","lib-45z4flp72odnpm67","lib-t57cu2tgw3cewc2b","lib-hgzfwxfkotfkn2rn","lib-kx2fkqsspanewole","lib-aeyz6l7tqfo24v4z","lib-6445u7yowxjjnox3","lib-3iu45a36cp3wvfpr","lib-kfbmxa4pqku6wuvr","lib-lizshezotsmxpin6","lib-shq7xrddd62pzgon","lib-p7yr7nazibmsx2xt","lib-v2ub44hjjt43fqej","lib-w2scb37cvmsgyt2j","lib-p67ynxttpvawnxwb","lib-k4f3zlw6hhqtjoyn","lib-wite64qolpyybsoz","lib-cxw5zpjcf5sddhgg","lib-tjpcof4h7u76egia","lib-gpqd5pqsmyv4k76t","lib-yredin6jlkxx4azv","lib-tks2nufmvgpb3dmm","lib-zqhwccbkmwpmg2ow","lib-rbymx7mjfcpwh4qc","lib-zwdlepvhrlypl24n","lib-l5udxdswn6hxk4wx","lib-dhxvrw5f5ht27dl6","lib-ngjjbtp4bmcnpqi4","lib-resw2bk25vb5dial","lib-fh3xmzhfknda6mr5","lib-2yyjeseapj5iogvq","lib-ek4376exlaju22ga","lib-5t2azjp7b3a6wwdy","lib-en6uheuuzx5zc5lq","lib-dgrfrkcdc6smdhfh","lib-6nozirjozyccccun","lib-rawy2sa7fxgzdyxw","lib-zfyya3jiir4jgfbu","lib-r55is5o7wmbjqwdz","lib-qorm3ppxx3fbg2cq","lib-bpf276o4vl3b4q7q","lib-nxuln5he7ftkjhsv","lib-7dbiis5j5kzbqdir","lib-aajylcwaunxv2jhs","lib-zm5h6blvyhmq623p","lib-siihxqwiseqjpi4p","lib-kat3c5cjfv54ts4g","lib-7igqqbw5te7vurt4","lib-u6beb63htfckbuol","lib-bzidy6chp272tlyt","lib-jeh4n3oh6uxsqbmb","lib-4omysgqm4ujjrzhm","lib-v4bghmyqyogpo3ry","lib-sldw65s5ezae2773","lib-5thilv546katlrzo","lib-ptt3t7latpnoumkj","lib-sipyjmnrsrquwhvk","lib-cwrrgfcfzk6eotsz","lib-rb3irxkh43p3cwma","lib-33juekfw7y2fxzw6","lib-qp6nzcxwfek2h6pe","lib-hlkstkwude7prgy4","lib-xlpjvb2quxst3nci","lib-odmnlnoevgpoqxip","lib-utijxfwx3qqfnsgm","lib-x7qg4xr657ader6i","lib-cd3lgk6uaksbclpb","lib-v7naljuwyv3jhph5","lib-gbp44yx6yfsqvfyy","lib-jxyz3axlmx65z7gr","lib-rs7f2nwvu73st66c","lib-peq42bdntfnqnh3e","lib-ifjohjeosq7oq2sh","lib-g6s5hnvlxauxvaue","lib-nd56romfqsb6wgwk","lib-tpkozilbyq65eu6b","lib-xngtgznpptj4jbte","lib-6763xszkdn2wtg62","lib-bxe34m3awjjna3da","lib-ezx7tsbkq3s4ysbc","lib-j7cftmbznnpr4ryl","lib-ts42e3z5imypyufh","lib-i3fflwnd3y4pxpkh","lib-ewjys3tylfdtlzee","lib-tmnrcbcyozyehdr5","lib-ju4kmyoqbxmo3fas","lib-xj65rkktkkr5au7g","lib-ldywt2piffrrsgg7","lib-fp5afzw5oc4thble","lib-bgvaggscuj2sfw5m","lib-lzkhyna36uuqckwn","lib-dricxp7ke67r3bgw","lib-42kez7ej45ulivhd","lib-wv5adz5ncqldcjbu","lib-2d2viypny2f5fh4t","lib-3vz3osw6nhgdbxqk","lib-ofp5jwuvbupzmdtd","lib-5bpvxvg533ffirlm","lib-4nnz2do3x77oyogq","lib-lhkrczxbvlrcj6m7","lib-mqu2qpt3zbanbtxj","lib-djdx2ftwux7v27v7","lib-52s2j4zojd2lqfvj","lib-almph5a3u2m4olk2","lib-bqrctp4apkpkkrds","lib-umzryg2hnszlwqyj","lib-5picol5ig2zgi3dp","lib-bve5hjmbj5dz7grb","lib-czypiqpkagydg2e2","lib-dazn7tbf36vw4ou5","lib-4jitdfb7kbgvnvpa","lib-oanfvuygxisrbtgo","lib-xnba4cdm7shzzdom","lib-hs54fpif7mjz6z6r","lib-e4ug7dzoj7qhpoih","lib-pyvz6iocx4advsip","lib-7folagheyzej3fek","lib-toyqcmpczmuiqjgw","lib-gcwzjw6owh7fdreh","lib-3s53xa6xqrkev5t4","lib-tbyduxtfc6tgfxcv","lib-q3wyrprkmdp7d7me","lib-bfzllj5dewr7vauw","lib-vqgdai6cx5xjqxtk","lib-yiiarrpumhxhdldb","lib-uavu76mw42w7qjwy","lib-wc4ld5yvkxyai32o","lib-sagxdyhmqw56cgfq","lib-7gpublebwshbcnlr","lib-y2g46cgbmdlzr42j","lib-e3sxygajwhpraaik","lib-mzf6gmyypav6jngy","lib-a2l3qmh63rppwm3t","lib-mbvpr44v2svfomwl","lib-seb2hcpemhynd2vd","lib-dsunqkafattpg2nw"]</script>
+<script>
+  (function () {
+    // The Prolific ID comes from this page's own address (?PROLIFIC_PID=...). Only letters and digits count, so an
+    // unfilled placeholder such as {{%PROLIFIC_PID%}} counts as missing.
+    var pid = '';
+    try {
+      var raw = new URLSearchParams(window.location.search).get('PROLIFIC_PID') || '';
+      raw = raw.trim();
+      if (/^[A-Za-z0-9]{1,64}$/.test(raw)) pid = raw;
+    } catch (e) { pid = ''; }
+
+    // The invite codes: a JSON list of strings, each "lib-" plus 16 characters a-z or 2-7.
+    var codes = [];
+    try {
+      var list = JSON.parse(document.getElementById('invite-codes').textContent);
+      if (Array.isArray(list)) {
+        codes = list.filter(function (c) { return typeof c === 'string' && /^lib-[a-z2-7]{16}$/.test(c); });
+      }
+    } catch (e) { codes = []; }
+
+    // One code per Prolific ID: a 32-bit FNV-1a hash of the ID, modulo the number of codes.
+    // The run sheet has the same function, so the owner can see which code each ID was given.
+    function pick(id, list) {
+      var h = 2166136261;
+      for (var i = 0; i < id.length; i++) {
+        h ^= id.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      return list[h % list.length];
+    }
+
+    var codeEl = document.getElementById('invite-code');
+    var copyBtn = document.getElementById('copy-code');
+    if (!codes.length) {
+      codeEl.textContent = 'Not available';
+      document.getElementById('codes-missing').hidden = false;
+    } else {
+      codeEl.textContent = pid ? pick(pid, codes) : codes[0];
+      copyBtn.hidden = false;
+    }
+    if (!pid && codes.length) document.getElementById('pid-missing').hidden = false;
+
+    // A link that was never filled in (anything but an https address) is taken off the page, with a note in its place,
+    // so nobody follows a dead link.
+    function guard(linkId, noteId) {
+      var a = document.getElementById(linkId);
+      var href = a.getAttribute('href') || '';
+      if (/^https:\/\//.test(href)) return a;
+      a.removeAttribute('href');
+      a.hidden = true;
+      document.getElementById(noteId).hidden = false;
+      return null;
+    }
+    guard('zip-link', 'zip-missing');
+
+    // The feedback form link: the owner's pre-filled Google Form link, with XXPIDXX where the Prolific ID goes.
+    var form = guard('form-link', 'form-missing');
+    if (form) {
+      var href = form.getAttribute('href');
+      if (href.indexOf('XXPIDXX') !== -1) form.setAttribute('href', href.split('XXPIDXX').join(encodeURIComponent(pid)));
+    }
+
+    function fallbackCopy(text) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      return ok;
+    }
+    var timer = null;
+    function show(message) {
+      var note = document.getElementById('copied');
+      note.textContent = message;
+      clearTimeout(timer);
+      timer = setTimeout(function () { note.textContent = ''; }, 3000);
+    }
+    copyBtn.addEventListener('click', function () {
+      var text = codeEl.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { show('Copied'); }, function () {
+          show(fallbackCopy(text) ? 'Copied' : 'Select the code and copy it');
+        });
+      } else {
+        show(fallbackCopy(text) ? 'Copied' : 'Select the code and copy it');
+      }
+    });
+  })();
+</script>
+</body>
+</html>
