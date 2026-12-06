@@ -128,7 +128,7 @@
           <tr><td>Step 1. Download, unzip and move the folder</td><td>4</td></tr>
           <tr><td>Step 2. Load it into Chrome and pin it</td><td>5</td></tr>
           <tr><td>Step 3. Read the consent screen and enter your invite code</td><td>4</td></tr>
-          <tr><td>Start session 1</td><td>1</td></tr>
+          <tr><td>Add your private sites, start session 1</td><td>2</td></tr>
           <tr><td>Session 1, lock off</td><td>15</td></tr>
           <tr><td>Review of session 1</td><td>2</td></tr>
           <tr><td>Start session 2</td><td>1</td></tr>
@@ -137,7 +137,7 @@
           <tr><td>Step 5. Feedback form</td><td>8</td></tr>
           <tr><td>Remove Liberate Test</td><td>2</td></tr>
         </tbody>
-        <tfoot><tr><td>Total</td><td>58</td></tr></tfoot>
+        <tfoot><tr><td>Total</td><td>59</td></tr></tfoot>
       </table>
     </section>
 
@@ -161,9 +161,10 @@
       <ol>
         <li><span class="label">When.</span> Page details are sent only while a focus session you started is running: when you open or switch to a page, when a page's title changes, and, as a session starts, for the page in front in each open Chrome window.</li>
         <li><span class="label">What.</span> Your task, each page's address (cut before any "?" or "#", with long ID codes replaced by ":id") and the page's tab title go to a small server I run on Cloudflare, which asks Claude, an AI model made by Anthropic, whether the page fits your task. Tab titles can include search terms, video names and document names, so anything you search for on Google or YouTube reaches Claude, including health or personal searches. If you type a line to explain a page, that line is sent too, with any email address in it replaced by ":email". A line Liberate accepts is sent again with later checks in that session (your last 3 at most), with whether the session is locked.</li>
-        <li><span class="label">Also sent, with no page details.</span> Opening the Liberate Test menu checks your invite code with my server. Your answer to "Was this session useful?" and how many of each answer you give in the session review are counted. Every request carries your invite code, a random ID made on your computer, the date and the version number of Liberate Test. Under its standard commercial terms, Anthropic does not train on what it receives and deletes it within 30 days, unless it must keep it longer for the law or its usage policy (up to 2 years for content its safety systems flag). Cloudflare sees your IP address and may keep records of requests under its own privacy policy.</li>
-        <li><span class="label">Never sent.</span> The text or images on a page, what you type into websites, your cookies or history, and anything from Incognito windows. Private sites are never sent either: email, sign-in and checkout pages, password managers, banks and payments, government and tax sites, health sites on Liberate's list, addresses on your own computer or home network, pages with a password box, and any site you add under "Private sites" in the Liberate Test menu. Company sites on ordinary web addresses are checked unless you add them. Adult and gambling sites are blocked on your computer without being sent.</li>
-        <li><span class="label">Stored.</span> My server stores no addresses, titles, tasks or typed lines. It keeps only daily counts (sessions, pages checked and how each was ruled, button presses, how many of each review answer) tied to your invite code and the random ID. I can match your invite code to your Prolific ID. A record of your last session, with full addresses, titles and the lines you typed, stays on your computer for the review. It is never sent. It is deleted when you start your next session, after the test ends on December 24, or when you remove Liberate Test.</li>
+        <li><span class="label">Who else handles it.</span> Anthropic receives the details in the line above for each check. Under its standard commercial terms, it does not train on what it receives and deletes it within 30 days, unless it must keep it longer for the law or its usage policy (up to 2 years for content its safety systems flag). My server runs on Cloudflare, which sees your IP address and may keep records of requests under its own privacy policy.</li>
+        <li><span class="label">Also sent, with no page details.</span> Opening the Liberate Test menu checks your invite code with my server. Your answer to "Was this session useful?" and how many of each answer you give in the session review are counted. Every request carries your invite code, a random ID made on your computer, the date and the version number of Liberate Test.</li>
+        <li><span class="label">Never sent.</span> The text or images on a page, what you type into websites, your cookies or history, and anything from Incognito windows. Private sites are never sent either. These are: sites on Liberate's built-in list (common email, messaging, sign-in and password manager sites; large US banks and some payment and investing sites; the IRS, Social Security and login.gov; some US pharmacies and patient portals); sites whose name, the part of the address before the first "/" (tdbank.com, for example), contains "bank", "health", "clinic", "hospital", "pharmacy" or "patient"; addresses on your own computer or home network; pages where Liberate finds a password box when it checks them; many sign-in, checkout and inbox pages, which Liberate spots by words in their address, but not all of them; and any site you add under "Private sites" in the Liberate Test menu. The built-in list is short and mostly US services. A bank, government, tax, health or email site that is not on it and has none of those words in its name (hsbc.co.uk, gov.uk, nhs.uk or canada.ca, for example) is checked like any other site, so the addresses and titles of its pages are sent. Step 4 shows how to add your own before your first session. Company sites on ordinary web addresses are checked unless you add them. Adult and gambling sites are blocked on your computer without being sent.</li>
+        <li><span class="label">Stored.</span> My server stores no addresses, titles, tasks or typed lines. It keeps only daily counts (sessions, pages checked and how each was ruled, questions put to Claude, button presses, how many of each review answer) tied to your invite code and the random ID. If your invite code reaches its daily limit, it also keeps the time that happened. I can match your invite code to your Prolific ID. A record of your last session, with full addresses, titles and the lines you typed, stays on your computer for the review. It is never sent. It is deleted when you start your next session, after the test ends on December 24, or when you remove Liberate Test.</li>
       </ol>
       <p>The full list, with the date the test ends and the date I delete the counts, appears on a screen inside the extension before anything is turned on. You can stop there.</p>
     </section>
@@ -213,12 +214,13 @@
     </section>
 
     <section class="card" aria-labelledby="s4-title">
-      <h2 id="s4-title">Step 4. Two focus sessions on a task of your own <span class="mins">(31 minutes)</span></h2>
+      <h2 id="s4-title">Step 4. Two focus sessions on a task of your own <span class="mins">(32 minutes)</span></h2>
       <p>Pick a real task you can do in Chrome. Keep the same task for both sessions if you can. Liberate Test checks pages only while a session runs.</p>
 
-      <h3>Session 1: lock off <span class="mins">(1 minute to start, then 15 minutes)</span></h3>
+      <h3>Session 1: lock off <span class="mins">(2 minutes to set up, then 15 minutes)</span></h3>
       <ol>
-        <li>Click the Liberate Test icon. In the box under <span class="ui">What are you working on?</span> type your task in a few words.</li>
+        <li>Click the Liberate Test icon. If you might open your bank, tax, health, email or work sites during the sessions, click <span class="ui">Private sites (never sent)</span> and type them in the box, one per line (for example <kbd>hsbc.co.uk</kbd>). Liberate's built-in list of private sites is short and mostly US services. Liberate never sends the sites you add.</li>
+        <li>In the box under <span class="ui">What are you working on?</span> type your task in a few words.</li>
         <li>In the box under <span class="ui">For how many minutes?</span> type <kbd>15</kbd>.</li>
         <li>Leave <span class="ui">Lock this session</span> unticked.</li>
         <li>Click <span class="ui">Start focus session</span>. The menu closes and the session starts.</li>
@@ -253,7 +255,7 @@
         <li>Work in Chrome as you normally would. If you would normally take a break to look at something else, do it, and see what Liberate Test does.</li>
         <li>When a block is wrong, click <span class="ui">This block is wrong</span>. It is counted, and the page stays blocked.</li>
         <li>When a distracting page was let through, click the Liberate Test icon, then <span class="ui">I got distracted. Block this page.</span></li>
-        <li><span class="label">About 5 minutes in,</span> click the Liberate Test icon. At the bottom of the menu is a line like "Cloud test. 37 of 400 checks used today.", with your own numbers. Write down the two numbers, or select the line, copy it (Cmd+C on a Mac, Ctrl+C on Windows) and paste it into a note. The form asks for it.</li>
+        <li><span class="label">About 5 minutes in,</span> click the Liberate Test icon. At the bottom of the menu is a line like "Cloud test. 37 of 800 checks used today.", with your own numbers. Write down the two numbers, or select the line, copy it (Cmd+C on a Mac, Ctrl+C on Windows) and paste it into a note. The form asks for it.</li>
         <li>Let the session run to the end. Do not click <span class="ui">End session</span>.</li>
       </ul>
 
